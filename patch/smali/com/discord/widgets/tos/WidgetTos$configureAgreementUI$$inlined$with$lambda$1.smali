@@ -68,9 +68,7 @@
 
     move-result-object v4
 
-    sget-object v5, Lcom/discord/models/requiredaction/RequiredAction;->NONE:Lcom/discord/models/requiredaction/RequiredAction;
-
-    invoke-virtual {v4, v5}, Lcom/discord/stores/StoreUserRequiredActions;->forceClearRequiredAction()V
+    invoke-virtual {v4}, Lcom/discord/stores/StoreUserRequiredActions;->forceClearRequiredAction()V
 
     .line 1
     sget-object p1, Lcom/discord/utilities/rest/RestAPI;->Companion:Lcom/discord/utilities/rest/RestAPI$Companion;
