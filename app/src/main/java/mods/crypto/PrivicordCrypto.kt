@@ -22,18 +22,18 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Meocord age encryption facade.
+ * Privicord age encryption facade.
  *
  * Ties the pure crypto core ([mods.crypto.age]) to Discord: identity
  * storage, a local contact list of recipient public keys, and the
  * dialogs used from the message action sheet ("Copy Encrypted" /
  * "Decrypt").
  */
-object MeocordCrypto {
+object PrivicordCrypto {
 
-    private const val TAG = "MeocordCrypto"
-    private const val PREF_IDENTITY = "meocord.age.identity"
-    private const val PREF_CONTACTS = "meocord.age.contacts"
+    private const val TAG = "PrivicordCrypto"
+    private const val PREF_IDENTITY = "privicord.age.identity"
+    private const val PREF_CONTACTS = "privicord.age.contacts"
 
     // ------------------------------------------------------------------
     // Identity
@@ -164,7 +164,7 @@ object MeocordCrypto {
     @JvmStatic
     fun decryptText(text: String): String {
         val identity = getIdentity()
-            ?: throw mods.crypto.age.AgeException("you have no age identity yet — generate one in Meocord settings first")
+            ?: throw mods.crypto.age.AgeException("you have no age identity yet — generate one in Privicord settings first")
         val file = AgeFormat.armorDecodeFromText(text)
             ?: throw mods.crypto.age.AgeException("this message does not contain an age encrypted block")
         val plain = AgeFormat.decrypt(file, identity)
@@ -210,7 +210,7 @@ object MeocordCrypto {
         layout.setPadding(16.dp(), 8.dp(), 16.dp(), 0)
 
         val hint = TextView(activity)
-        hint.text = "Recipient public key (age1...). Generate one with `age-keygen` or in Meocord on the other device."
+        hint.text = "Recipient public key (age1...). Generate one with `age-keygen` or in Privicord on the other device."
         hint.setPadding(0, 0, 0, 8.dp())
         layout.addView(hint)
 

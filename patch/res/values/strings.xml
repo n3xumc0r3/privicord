@@ -11643,5 +11643,5 @@ Are you sure you want to delete the **!!{name}!!** webhook? This action cannot b
     <item type="string" name="APKTOOL_DUMMY_2b47" />
     <item type="string" name="APKTOOL_DUMMY_2b48" />
     <item type="string" name="APKTOOL_DUMMY_2bbc" />
-    <string name="meocord_name">Meocord</string>
+    <string name="privicord_name">Privicord</string>
 </resources>

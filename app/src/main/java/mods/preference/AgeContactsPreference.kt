@@ -10,7 +10,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import mods.crypto.MeocordCrypto
+import mods.crypto.PrivicordCrypto
 import mods.dialog.Dialogs
 import mods.utils.ClipboardUtil
 import mods.utils.LogUtils
@@ -30,7 +30,7 @@ class AgeContactsPreference(context: Context?, attrs: AttributeSet) :
     }
 
     private fun reloadSummary() {
-        val count = MeocordCrypto.getContacts().size
+        val count = PrivicordCrypto.getContacts().size
         summary = if (count == 0) {
             "No contacts yet. Tap to add recipient public keys (age1...)."
         } else {
@@ -41,7 +41,7 @@ class AgeContactsPreference(context: Context?, attrs: AttributeSet) :
     @Deprecated("Deprecated in Java")
     override fun onPreferenceClick(preference: Preference?): Boolean {
         val ctx = context ?: return true
-        val contacts = MeocordCrypto.getContacts()
+        val contacts = PrivicordCrypto.getContacts()
 
         val items = ArrayList<String>()
         items.add("Add contact")
@@ -91,7 +91,7 @@ class AgeContactsPreference(context: Context?, attrs: AttributeSet) :
             .setView(ScrollView(ctx).apply { addView(layout) })
             .setPositiveButton("Save") {
                 try {
-                    MeocordCrypto.addContact(etName.text.toString(), etKey.text.toString())
+                    PrivicordCrypto.addContact(etName.text.toString(), etKey.text.toString())
                     reloadSummary()
                     ToastUtil.toast("Contact saved")
                 } catch (e: Throwable) {
@@ -103,7 +103,7 @@ class AgeContactsPreference(context: Context?, attrs: AttributeSet) :
             .showSafely()
     }
 
-    private fun showContactDialog(ctx: Context, contact: MeocordCrypto.Contact) {
+    private fun showContactDialog(ctx: Context, contact: PrivicordCrypto.Contact) {
         Dialogs.newBuilder(ctx)
             .setTitle(contact.name)
             .setMessage(contact.publicKey)
@@ -111,7 +111,7 @@ class AgeContactsPreference(context: Context?, attrs: AttributeSet) :
                 when (which) {
                     0 -> ClipboardUtil.copy(contact.publicKey, "Public key copied")
                     1 -> {
-                        MeocordCrypto.removeContact(contact.name)
+                        PrivicordCrypto.removeContact(contact.name)
                         reloadSummary()
                         ToastUtil.toast("Contact deleted")
                     }

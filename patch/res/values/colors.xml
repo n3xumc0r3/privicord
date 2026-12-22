@@ -756,7 +756,7 @@
     <color name="xbox_500">#ff107c10</color>
     <color name="youtube">#ffcb2120</color>
     <color name="youtube_500">#ffcb2120</color>
-	<color name="bluecord_color">#ff5865f2</color>
+	<color name="bluecord_color">#ff000000</color>
 	<color name="legacy_brand">#ff7289da</color>
     <color name="legacy_brand_100">#fff8f9fd</color>
     <color name="legacy_brand_130">#fff2f4fc</color>

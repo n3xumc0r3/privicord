@@ -33,7 +33,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.meocord"
+        applicationId "com.privicord"
         versionCode 1
         versionName "1.0"
 

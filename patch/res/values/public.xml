@@ -27555,6 +27555,6 @@
     <public type="xml" name="prefs_chat" id="0x7f15000c" />
     <public type="xml" name="prefs_theme" id="0x7f15000d" />
     <public type="xml" name="prefs_proxy" id="0x7f15000e" />
-    <public type="xml" name="prefs_meocord" id="0x7f15000f" />
-    <public type="string" name="meocord_name" id="0x7f122bc3" />
+    <public type="xml" name="prefs_privicord" id="0x7f15000f" />
+    <public type="string" name="privicord_name" id="0x7f122bc3" />
 </resources>

@@ -36,8 +36,8 @@ public class Tab extends Preference {
                 this.prefXml = R.xml.prefs_proxy;
                 this.prefIcon = R.drawable.ic_voice_quality_unknown;
                 break;
-            case "Meocord Encryption":
-                this.prefXml = R.xml.prefs_meocord;
+            case "Privicord Encryption":
+                this.prefXml = R.xml.prefs_privicord;
                 this.prefIcon = R.drawable.ic_security_24dp;
                 break;
             default:

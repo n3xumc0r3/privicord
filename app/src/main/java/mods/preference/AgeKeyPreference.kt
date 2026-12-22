@@ -9,7 +9,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import mods.crypto.MeocordCrypto
+import mods.crypto.PrivicordCrypto
 import mods.dialog.Dialogs
 import mods.utils.ClipboardUtil
 import mods.utils.LogUtils
@@ -17,7 +17,7 @@ import mods.utils.ToastUtil
 import mods.view.dp
 
 /**
- * "My Age Identity" entry in the Meocord settings: generates, imports,
+ * "My Age Identity" entry in the Privicord settings: generates, imports,
  * displays and deletes the local age keypair.
  */
 class AgeKeyPreference(context: Context?, attrs: AttributeSet) :
@@ -29,8 +29,8 @@ class AgeKeyPreference(context: Context?, attrs: AttributeSet) :
     }
 
     private fun reloadSummary() {
-        summary = if (MeocordCrypto.hasIdentity()) {
-            MeocordCrypto.getIdentity()?.encodedPublicKey()
+        summary = if (PrivicordCrypto.hasIdentity()) {
+            PrivicordCrypto.getIdentity()?.encodedPublicKey()
         } else {
             "No key yet. Tap to generate your age keypair."
         }
@@ -39,7 +39,7 @@ class AgeKeyPreference(context: Context?, attrs: AttributeSet) :
     @Deprecated("Deprecated in Java")
     override fun onPreferenceClick(preference: Preference?): Boolean {
         val ctx = context ?: return true
-        val identity = MeocordCrypto.getIdentity()
+        val identity = PrivicordCrypto.getIdentity()
 
         if (identity == null) {
             Dialogs.newBuilder(ctx)
@@ -50,7 +50,7 @@ class AgeKeyPreference(context: Context?, attrs: AttributeSet) :
                             "encrypt messages for you."
                 )
                 .setPositiveButton("Generate") {
-                    MeocordCrypto.generateIdentity()
+                    PrivicordCrypto.generateIdentity()
                     reloadSummary()
                     showPublicKeyDialog(ctx, quiet = false)
                 }
@@ -76,7 +76,7 @@ class AgeKeyPreference(context: Context?, attrs: AttributeSet) :
     }
 
     private fun showPublicKeyDialog(ctx: Context, quiet: Boolean = true) {
-        val identity = MeocordCrypto.getIdentity() ?: return
+        val identity = PrivicordCrypto.getIdentity() ?: return
         val key = identity.encodedPublicKey()
         if (quiet) ToastUtil.toast("Public key: copied value shown below")
 
@@ -91,7 +91,7 @@ class AgeKeyPreference(context: Context?, attrs: AttributeSet) :
     }
 
     private fun showSecretKeyDialog(ctx: Context) {
-        val identity = MeocordCrypto.getIdentity() ?: return
+        val identity = PrivicordCrypto.getIdentity() ?: return
         val key = identity.encodedSecretKey()
         Dialogs.newBuilder(ctx)
             .setTitle("Your SECRET key")
@@ -125,7 +125,7 @@ class AgeKeyPreference(context: Context?, attrs: AttributeSet) :
             .setView(ScrollView(ctx).apply { addView(layout) })
             .setPositiveButton("Import") {
                 try {
-                    MeocordCrypto.importIdentity(input.text.toString())
+                    PrivicordCrypto.importIdentity(input.text.toString())
                     reloadSummary()
                     ToastUtil.toast("Identity imported")
                 } catch (e: Throwable) {
@@ -145,7 +145,7 @@ class AgeKeyPreference(context: Context?, attrs: AttributeSet) :
                         "the OLD public key can no longer be decrypted.\n\nContinue?"
             )
             .setPositiveButton("Regenerate") {
-                MeocordCrypto.generateIdentity()
+                PrivicordCrypto.generateIdentity()
                 reloadSummary()
                 showPublicKeyDialog(ctx)
             }
@@ -158,7 +158,7 @@ class AgeKeyPreference(context: Context?, attrs: AttributeSet) :
             .setTitle("Delete identity?")
             .setMessage("The keypair is removed from this device. Encrypted messages will no longer be decryptable.")
             .setPositiveButton("Delete") {
-                MeocordCrypto.deleteIdentity()
+                PrivicordCrypto.deleteIdentity()
                 reloadSummary()
                 ToastUtil.toast("Identity deleted")
             }

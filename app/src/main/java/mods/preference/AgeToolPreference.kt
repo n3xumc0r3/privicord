@@ -10,7 +10,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import mods.crypto.MeocordCrypto
+import mods.crypto.PrivicordCrypto
 import mods.dialog.Dialogs
 import mods.utils.ClipboardUtil
 import mods.utils.LogUtils
@@ -18,7 +18,7 @@ import mods.utils.ToastUtil
 import mods.view.dp
 
 /**
- * A plain text <-> age armor tool inside the Meocord settings, for
+ * A plain text <-> age armor tool inside the Privicord settings, for
  * encrypting/decrypting arbitrary text without going through a message.
  */
 class AgeToolPreference(context: Context?, attrs: AttributeSet) :
@@ -46,7 +46,7 @@ class AgeToolPreference(context: Context?, attrs: AttributeSet) :
         input.minLines = 3
         layout.addView(input)
 
-        val contacts = MeocordCrypto.getContacts()
+        val contacts = PrivicordCrypto.getContacts()
         val names = contacts.map { it.name }.toTypedArray()
 
         Dialogs.newBuilder(ctx)
@@ -61,7 +61,7 @@ class AgeToolPreference(context: Context?, attrs: AttributeSet) :
             }
             .setNeutralButton("Decrypt") {
                 try {
-                    val plain = MeocordCrypto.decryptText(input.text.toString())
+                    val plain = PrivicordCrypto.decryptText(input.text.toString())
                     showResult(ctx, plain, "Decrypted text")
                 } catch (e: Throwable) {
                     LogUtils.log(TAG, "decrypt failed", e)
@@ -76,14 +76,14 @@ class AgeToolPreference(context: Context?, attrs: AttributeSet) :
     private fun showContactPicker(
         ctx: Context,
         names: Array<String>,
-        contacts: List<MeocordCrypto.Contact>,
+        contacts: List<PrivicordCrypto.Contact>,
         text: String
     ) {
         Dialogs.newBuilder(ctx)
             .setTitle("Encrypt for")
             .setItems(names) { _, which ->
                 try {
-                    val armored = MeocordCrypto.encryptTo(text, listOf(contacts[which].publicKey))
+                    val armored = PrivicordCrypto.encryptTo(text, listOf(contacts[which].publicKey))
                     showResult(ctx, armored, "Encrypted text")
                 } catch (e: Throwable) {
                     LogUtils.log(TAG, "encrypt failed", e)

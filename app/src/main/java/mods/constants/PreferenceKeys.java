@@ -96,6 +96,16 @@ public final class PreferenceKeys {
     public static final String TEMP_FINGERPRINT = "blue.fingerprint.temp";
     public static final String TEMP_LOGIN_WITH_TOKEN = "blue.tokenlogin.temp";
     public static final String TEMP_NEEDS_GCM_TOKEN = "blue.needs.gcm.temp";
+
+    // Privicord privacy / anti-fingerprinting
+    public static final String PRIVACY_DISABLE_ANALYTICS = "privicord.privacy.disable.analytics";
+    public static final String PRIVACY_SPOOF_DEVICE = "privicord.privacy.spoof.device";
+    public static final String PRIVACY_PER_ACCOUNT_IDENTITY = "privicord.privacy.per.account";
+    public static final String PRIVACY_DEVICE_MODEL = "privicord.privacy.device.model";
+    public static final String PRIVACY_DEVICE_MANUFACTURER = "privicord.privacy.device.manufacturer";
+    public static final String PRIVACY_DEVICE_BRAND = "privicord.privacy.device.brand";
+    public static final String PRIVACY_DEVICE_OS_VERSION = "privicord.privacy.device.os.version";
+    public static final String PRIVACY_DEVICE_AUTO = "privicord.privacy.device.auto";
     public static final String TEMP_GCM_PUSH_TOKEN = "blue.gcm.push.token.temp";
     public static final String DM_ICON_CLICK_SHOWN = "blue.dm.icon.toast.shown";
     public static final String DISABLE_PROXIMITY_SENSOR = "blue.disable.proximity";

@@ -1,17 +1,14 @@
 package mods.rn
 
-import android.os.Build
 import android.util.Base64
 import com.discord.restapi.RequiredHeadersInterceptor
 import com.discord.utilities.rest.RestAPI.AppHeadersProvider
-import mods.constants.PreferenceKeys
-import mods.preference.Prefs
+import mods.privacy.PrivicordPrivacy
 import mods.utils.RxUtils
 import okhttp3.Headers
 import org.json.JSONObject
 import java.util.Locale
 import java.util.TimeZone
-import java.util.UUID
 
 /**
  * Impersonates RN client for future-proofing
@@ -68,7 +65,8 @@ object ReactNativeSpoof {
     }
 
     @JvmStatic
-    fun makeSuperProperties(): String = superPropertiesBase64
+    fun makeSuperProperties(): String =
+        Base64.encodeToString(JSONObject(superProperties).toString().toByteArray(), Base64.NO_WRAP)
 
     @JvmStatic
     fun webSocketProperties(): Map<String, Any> = superProperties
@@ -95,9 +93,6 @@ object ReactNativeSpoof {
         return ret
     }
 
-    private val deviceName: String
-        get() = Build.PRODUCT
-
     private val systemLocale: String by lazy {
         Locale.getDefault().let { it.language + if (it.country.isEmpty()) "" else "-" + it.country }
     }
@@ -106,35 +101,31 @@ object ReactNativeSpoof {
         TimeZone.getDefault().id
     }
 
-    // RN generates a random UUID for a device ID
-    private val deviceVendorId: String by lazy {
-        Prefs.getString(PreferenceKeys.RN_DEVICE_VENDOR_ID, null) ?: run {
-            val id = UUID.randomUUID().toString()
-            Prefs.setString(PreferenceKeys.RN_DEVICE_VENDOR_ID, id)
-            id
-        }
-    }
+    private val superProperties: Map<String, Any>
+        get() {
+            // Anti-fingerprinting: device fields may be spoofed, and the
+            // vendor id is per-account when Privicord's per-account
+            // identity is enabled.
+            val device = PrivicordPrivacy.deviceProperties()
 
-    private val superProperties: Map<String, Any> by lazy {
-        LinkedHashMap<String, Any>().apply {
-            put("os", "Android")
-            put("browser", "Discord Android")
-            put("device", deviceName)
-            put("system_locale", systemLocale)
-            put("has_client_mods", false)
-            put("client_version", CLIENT_VERSION)
-            put("release_channel", "googleRelease")
-            put("device_vendor_id", deviceVendorId)
-            put("design_id", 2)
-            put("browser_user_agent", "")
-            put("browser_version", "")
-            put("os_version", Build.VERSION.SDK_INT.toString())
-            put("client_build_number", CLIENT_BUILD_NUMBER_FULL)
-            put("client_event_source", JSONObject.NULL)
+            return LinkedHashMap<String, Any>().apply {
+                put("os", "Android")
+                put("browser", "Discord Android")
+                put("device", device.device)
+                put("model", device.model)
+                put("manufacturer", device.manufacturer)
+                put("brand", device.brand)
+                put("os_version", device.osVersion)
+                put("system_locale", systemLocale)
+                put("has_client_mods", false)
+                put("client_version", CLIENT_VERSION)
+                put("release_channel", "googleRelease")
+                put("device_vendor_id", PrivicordPrivacy.deviceVendorId())
+                put("design_id", 2)
+                put("browser_user_agent", "")
+                put("browser_version", "")
+                put("client_build_number", CLIENT_BUILD_NUMBER_FULL)
+                put("client_event_source", JSONObject.NULL)
+            }
         }
-    }
-
-    private val superPropertiesBase64: String by lazy {
-        Base64.encodeToString(JSONObject(superProperties).toString().toByteArray(), Base64.NO_WRAP)
-    }
 }
