@@ -67,11 +67,11 @@ class VoiceManager(
     private val fragment: FlexInputFragment,
     private val rootView: View
 ) {
-    private val audioSendBtnContainer = rootView.findViewById<FrameLayout>(R.id.send_btn_container)
-    private val audioSendBtnImage = rootView.findViewById<ImageView>(R.id.blue_audio_send_btn_image)
+    private val audioSendBtnContainer: FrameLayout? = rootView.findViewById(R.id.send_btn_container)
+    private val audioSendBtnImage: ImageView? = rootView.findViewById(R.id.blue_audio_send_btn_image)
 
-    private val playPauseBtnImage = rootView.findViewById<AppCompatImageButton>(R.id.blue_audio_play_pause_btn_image)
-    private val deleteBtnImage = rootView.findViewById<AppCompatImageButton>(R.id.blue_audio_delete_btn_image)
+    private val playPauseBtnImage: AppCompatImageButton? = rootView.findViewById(R.id.blue_audio_play_pause_btn_image)
+    private val deleteBtnImage: AppCompatImageButton? = rootView.findViewById(R.id.blue_audio_delete_btn_image)
 
     private val galleryBtn = rootView.findViewById<AppCompatImageButton>(R.id.gallery_btn)
     private var galleryBtnVis = -1
@@ -117,12 +117,12 @@ class VoiceManager(
 
     private fun enableVoiceButton() {
         LogUtils.log(TAG, "enableVoiceButton()")
-        audioSendBtnContainer.isVisible = true
-        audioSendBtnContainer.isEnabled = true
-        audioSendBtnImage.isVisible = true
-        audioSendBtnImage.isEnabled = true
-        audioSendBtnImage.setImageResource(audioSendBtnResource)
-        audioSendBtnImage.setOnClickListener {
+        audioSendBtnContainer?.isVisible = true
+        audioSendBtnContainer?.isEnabled = true
+        audioSendBtnImage?.isVisible = true
+        audioSendBtnImage?.isEnabled = true
+        audioSendBtnImage?.setImageResource(audioSendBtnResource)
+        audioSendBtnImage?.setOnClickListener {
             if (isRecording.get()) {
                 finishRecording()
             } else if (checkAudioPermissions()) {
@@ -137,14 +137,14 @@ class VoiceManager(
 
     private fun disableVoiceButton() {
         LogUtils.log(TAG, "disableVoiceButton()")
-        audioSendBtnImage.isVisible = false
-        audioSendBtnImage.isEnabled = false
-        playPauseBtnImage.isVisible = false
-        playPauseBtnImage.isEnabled = false
-        playPauseBtnImage.setOnClickListener(null)
-        deleteBtnImage.isVisible = false
-        deleteBtnImage.isEnabled = false
-        deleteBtnImage.setOnClickListener(null)
+        audioSendBtnImage?.isVisible = false
+        audioSendBtnImage?.isEnabled = false
+        playPauseBtnImage?.isVisible = false
+        playPauseBtnImage?.isEnabled = false
+        playPauseBtnImage?.setOnClickListener(null)
+        deleteBtnImage?.isVisible = false
+        deleteBtnImage?.isEnabled = false
+        deleteBtnImage?.setOnClickListener(null)
         finishRecording(delete = true)
     }
 
@@ -158,7 +158,7 @@ class VoiceManager(
         galleryBtn.isVisible = false
         etInputText.isClickable = false
         etInputText.isFocusableInTouchMode = false
-        audioSendBtnImage.setImageResource(R.drawable.ic_send_24dp)
+        audioSendBtnImage?.setImageResource(R.drawable.ic_send_24dp)
         hideKeyboard()
 
         val timer = TimerWrapper()
@@ -178,31 +178,31 @@ class VoiceManager(
 
         isRecording.set(true)
         if (AudioRecorder.isPausingSupported()) {
-            playPauseBtnImage.isVisible = true
-            playPauseBtnImage.isEnabled = true
-            playPauseBtnImage.setImageDrawable(loadDrawable(R.drawable.exo_controls_pause))
-            playPauseBtnImage.setOnClickListener {
+            playPauseBtnImage?.isVisible = true
+            playPauseBtnImage?.isEnabled = true
+            playPauseBtnImage?.setImageDrawable(loadDrawable(R.drawable.exo_controls_pause))
+            playPauseBtnImage?.setOnClickListener {
                 if (recorder.isPaused()) {
                     if (recorder.resume()) {
                         updateTimerTask.resumeTimer()
-                        playPauseBtnImage.setImageDrawable(loadDrawable(R.drawable.exo_controls_pause))
+                        playPauseBtnImage?.setImageDrawable(loadDrawable(R.drawable.exo_controls_pause))
                     } else {
                         ToastUtil.toastShort("Failed to resume!")
                     }
                 } else {
                     if (recorder.pause()) {
                         updateTimerTask.pauseTimer()
-                        playPauseBtnImage.setImageDrawable(loadDrawable(R.drawable.exo_controls_play))
+                        playPauseBtnImage?.setImageDrawable(loadDrawable(R.drawable.exo_controls_play))
                     } else {
                         ToastUtil.toastShort("Failed to pause!")
                     }
                 }
             }
         }
-        deleteBtnImage.isVisible = true
-        deleteBtnImage.isEnabled = true
-        deleteBtnImage.setImageResource(R.drawable.ic_delete_white_24dp)
-        deleteBtnImage.setOnClickListener { finishRecording(delete = true) }
+        deleteBtnImage?.isVisible = true
+        deleteBtnImage?.isEnabled = true
+        deleteBtnImage?.setImageResource(R.drawable.ic_delete_white_24dp)
+        deleteBtnImage?.setOnClickListener { finishRecording(delete = true) }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             getVibrator().vibrate(VibrationEffect.createOneShot(75, (255 * 0.5).toInt()))
@@ -230,12 +230,12 @@ class VoiceManager(
     fun onRecordingComplete(audioFile: File, isFailed: Boolean) {
         LogUtils.log(TAG, "onRecordingComplete(audioFile=$audioFile, isFailed=$isFailed)")
         cancelTimer()
-        playPauseBtnImage.isVisible = false
-        playPauseBtnImage.isEnabled = false
-        playPauseBtnImage.setOnClickListener(null)
-        deleteBtnImage.isVisible = false
-        deleteBtnImage.isEnabled = false
-        deleteBtnImage.setOnClickListener(null)
+        playPauseBtnImage?.isVisible = false
+        playPauseBtnImage?.isEnabled = false
+        playPauseBtnImage?.setOnClickListener(null)
+        deleteBtnImage?.isVisible = false
+        deleteBtnImage?.isEnabled = false
+        deleteBtnImage?.setOnClickListener(null)
 
         giftBtn.isClickable = true
         setVisibilityIfValid(giftBtn, giftBtnVis)
@@ -247,8 +247,8 @@ class VoiceManager(
 
         etInputText.isClickable = true
         etInputText.isFocusableInTouchMode = true
-        audioSendBtnImage.isClickable = true
-        audioSendBtnImage.setImageResource(audioSendBtnResource)
+        audioSendBtnImage?.isClickable = true
+        audioSendBtnImage?.setImageResource(audioSendBtnResource)
 
         if (isFailed) {
             audioFile.delete()
@@ -356,7 +356,7 @@ class VoiceManager(
     fun finishRecording(delete: Boolean = false) {
         rootView.post {
             isRecording.set(false)
-            audioSendBtnImage.isClickable = false
+            audioSendBtnImage?.isClickable = false
             cancelTimer()
             val task = updateTimerTask
             if (delete) {
