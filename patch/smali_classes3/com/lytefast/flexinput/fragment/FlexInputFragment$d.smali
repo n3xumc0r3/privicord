@@ -677,6 +677,8 @@
     check-cast v0, Lcom/lytefast/flexinput/fragment/FlexInputFragment;
 
     invoke-static {v0, v12}, Lmods/audio/view/record/VoiceManager;->setup(Lcom/lytefast/flexinput/fragment/FlexInputFragment;Lcom/lytefast/flexinput/viewmodel/FlexInputState;)V
+    invoke-static {v0}, Lmods/crypto/EncryptSend;->setup(Lcom/lytefast/flexinput/fragment/FlexInputFragment;)V
+
 
     sget-object p1, Lkotlin/Unit;->a:Lkotlin/Unit;
 

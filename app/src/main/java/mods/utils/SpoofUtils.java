@@ -112,7 +112,7 @@ public class SpoofUtils {
                 : original;
     }
 
-    private static void sendTextMessage(String content) {
+    public static void sendTextMessage(String content) {
         RestAPIParams.Message message = new RestAPIParams.Message(
                 content.trim(),
                 Long.toString(NonceGenerator.computeNonce(ClockFactory.get())),

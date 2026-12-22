@@ -1,6 +1,11 @@
 package com.discord.api.channel;
 
+import java.util.List;
+
 public class Channel {
+
+    /** getRecipients() */
+    public List<ChannelRecipientNick> q() { return null; }
 
     private String name;
     private boolean hidden;

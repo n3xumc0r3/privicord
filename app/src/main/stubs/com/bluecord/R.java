@@ -9984,6 +9984,7 @@ public final class R {
         public static final int blue_id_5 = 0x7f0a11a4;
         public static final int blue_id_6 = 0x7f0a11b6;
         public static final int blue_id_7 = 0x7f0a11b7;
+        public static final int blue_encrypt_btn = 0x7f0a11b8;
         public static final int bluecord_text = 0x7f0a11a5;
         public static final int blue_id_char_count = 0x7f0a11a6;
         public static final int blue_voice_player_container = 0x7f0a11a7;
