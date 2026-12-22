@@ -9946,8 +9946,8 @@
     <public type="id" name="blue_voice_upload_overlay" id="0x7f0a11ad" />
     <public type="id" name="blue_voice_wave" id="0x7f0a11ae" />
     <public type="id" name="blue_voice_text" id="0x7f0a11af" />
-    <public type="id" name="blue_id_6" id="0x7f0a11b0" />
-    <public type="id" name="blue_id_7" id="0x7f0a11b1" />
+    <public type="id" name="blue_id_6" id="0x7f0a11b6" />
+    <public type="id" name="blue_id_7" id="0x7f0a11b7" />
 	
     <public type="integer" name="abc_config_activityDefaultDur" id="0x7f0b0000" />
     <public type="integer" name="abc_config_activityShortDur" id="0x7f0b0001" />

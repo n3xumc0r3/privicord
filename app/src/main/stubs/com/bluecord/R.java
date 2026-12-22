@@ -9982,8 +9982,8 @@ public final class R {
         public static final int blue_id_3 = 0x7f0a11a2;
         public static final int blue_id_4 = 0x7f0a11a3;
         public static final int blue_id_5 = 0x7f0a11a4;
-        public static final int blue_id_6 = 0x7f0a11b0;
-        public static final int blue_id_7 = 0x7f0a11b1;
+        public static final int blue_id_6 = 0x7f0a11b6;
+        public static final int blue_id_7 = 0x7f0a11b7;
         public static final int bluecord_text = 0x7f0a11a5;
         public static final int blue_id_char_count = 0x7f0a11a6;
         public static final int blue_voice_player_container = 0x7f0a11a7;
