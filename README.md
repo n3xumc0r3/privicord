@@ -1,3 +1,16 @@
+# Meocord
+
+> **Meocord** — форк [Bluecord](https://github.com/bluemods/Bluecord) 2.7.4 (включая фикс
+> бесконечного окна Terms of Service) со **своим package name** (`com.meocord`) и
+> **встроенным шифрованием сообщений в формате
+> [age](https://age-encryption.org)** (X25519 + ChaCha20-Poly1305).
+
+- Ставится **рядом** с уже установленным Bluecord — конфликтов подписи/провайдеров нет.
+- Подробности и сборка из исходников: [MEOCORD.md](MEOCORD.md).
+- Апдейтер bluesmods к этому форку не применяется (это отдельное приложение).
+
+---
+
 # Bluecord
 Source Code for Bluecord
 
