@@ -9946,6 +9946,8 @@
     <public type="id" name="blue_voice_upload_overlay" id="0x7f0a11ad" />
     <public type="id" name="blue_voice_wave" id="0x7f0a11ae" />
     <public type="id" name="blue_voice_text" id="0x7f0a11af" />
+    <public type="id" name="blue_id_6" id="0x7f0a11b0" />
+    <public type="id" name="blue_id_7" id="0x7f0a11b1" />
 	
     <public type="integer" name="abc_config_activityDefaultDur" id="0x7f0b0000" />
     <public type="integer" name="abc_config_activityShortDur" id="0x7f0b0001" />
@@ -27553,4 +27555,6 @@
     <public type="xml" name="prefs_chat" id="0x7f15000c" />
     <public type="xml" name="prefs_theme" id="0x7f15000d" />
     <public type="xml" name="prefs_proxy" id="0x7f15000e" />
+    <public type="xml" name="prefs_meocord" id="0x7f15000f" />
+    <public type="string" name="meocord_name" id="0x7f122bc3" />
 </resources>

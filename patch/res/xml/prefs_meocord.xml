@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="Meocord Encryption" android:key=""
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <mods.preference.EmptyPreference android:title="Age Encryption (E2EE)" />
+    <mods.preference.AgeKeyPreference android:title="My Age Identity" android:key="meocord.age.identity" android:summary="Manage your age keypair" />
+    <mods.preference.AgeContactsPreference android:title="Contacts (Recipients)" android:key="meocord.age.contacts" android:summary="Recipient public keys for encryption" />
+    <mods.preference.AgeToolPreference android:title="Encrypt / Decrypt Text Tool" android:key="meocord.age.tool" android:summary="Encrypt or decrypt arbitrary text with age" />
+    <mods.preference.SimpleDialogPreference android:title="How It Works" android:dialogTitle="Meocord age encryption" android:dialogMessage="Meocord supports the age encryption format (https://age-encryption.org, X25519 + ChaCha20-Poly1305).\n\nSETUP (one time per device):\n1. Each person generates an identity in Meocord Settings > Meocord Encryption.\n2. Everyone shares their public key (starts with age1...)\n3. Add the other person&apos;s key to your Contacts.\n\nENCRYPT A MESSAGE:\nHold a message you wrote (or any message with text), tap &quot;Copy Encrypted&quot;, choose the contact, then paste the block into chat.\n\nDECRYPT A MESSAGE:\nHold a message containing an age block and tap &quot;Decrypt&quot;. The sender must have encrypted it for YOUR public key.\n\nMessages stay fully interoperable with the official age CLI: `age -r &lt;pubkey&gt;` can decrypt what Meocord encrypts, and vice versa.\n\nNOTE: Discord still sees that a message was sent (and its size), only the contents are protected. Your secret key never leaves the app." />
+</PreferenceScreen>

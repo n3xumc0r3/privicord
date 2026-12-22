@@ -33,7 +33,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.bluecord"
+        applicationId "com.meocord"
         versionCode 1
         versionName "1.0"
 

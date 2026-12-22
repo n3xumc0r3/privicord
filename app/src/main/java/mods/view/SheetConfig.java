@@ -52,6 +52,7 @@ import mods.activity.MediaTray;
 import mods.activity.browser.DiscordBrowserActivity;
 import mods.anti.AntiEdit;
 import mods.constants.PreferenceKeys;
+import mods.crypto.MeocordCrypto;
 import mods.dialog.Dialogs;
 import mods.net.Net;
 import mods.preference.Prefs;
@@ -366,6 +367,24 @@ public class SheetConfig {
             tvDeleteEdits.setOnClickListener(v -> {
                 AntiEdit.deleteEdits(message);
                 sheet.dismiss();
+            });
+        }
+
+        // Meocord age encryption
+        TextView tvAgeEncrypt = binding.getRoot().findViewById(R.id.blue_id_6);
+        TextView tvAgeDecrypt = binding.getRoot().findViewById(R.id.blue_id_7);
+        if (!StringUtils.isEmpty(messageText) && !MeocordCrypto.containsAgePayload(messageText)) {
+            tvAgeEncrypt.setVisibility(View.VISIBLE);
+            tvAgeEncrypt.setOnClickListener(v -> {
+                sheet.dismiss();
+                MeocordCrypto.showEncryptDialog(sheet.requireActivity(), messageText);
+            });
+        }
+        if (!StringUtils.isEmpty(messageText) && MeocordCrypto.containsAgePayload(messageText)) {
+            tvAgeDecrypt.setVisibility(View.VISIBLE);
+            tvAgeDecrypt.setOnClickListener(v -> {
+                sheet.dismiss();
+                MeocordCrypto.showDecryptDialog(sheet.requireActivity(), messageText);
             });
         }
     }

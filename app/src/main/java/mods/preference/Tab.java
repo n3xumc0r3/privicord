@@ -36,6 +36,10 @@ public class Tab extends Preference {
                 this.prefXml = R.xml.prefs_proxy;
                 this.prefIcon = R.drawable.ic_voice_quality_unknown;
                 break;
+            case "Meocord Encryption":
+                this.prefXml = R.xml.prefs_meocord;
+                this.prefIcon = R.drawable.ic_security_24dp;
+                break;
             default:
                 throw new IllegalArgumentException("unknown tab title in prefs_base.xml");
         }

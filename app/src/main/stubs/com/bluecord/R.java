@@ -9982,6 +9982,8 @@ public final class R {
         public static final int blue_id_3 = 0x7f0a11a2;
         public static final int blue_id_4 = 0x7f0a11a3;
         public static final int blue_id_5 = 0x7f0a11a4;
+        public static final int blue_id_6 = 0x7f0a11b0;
+        public static final int blue_id_7 = 0x7f0a11b1;
         public static final int bluecord_text = 0x7f0a11a5;
         public static final int blue_id_char_count = 0x7f0a11a6;
         public static final int blue_voice_player_container = 0x7f0a11a7;
@@ -26364,6 +26366,7 @@ public final class R {
         public static final int youre_viewing_older_messages = 0x7f122bc0;
         public static final int zh_cn = 0x7f122bc1;
         public static final int zh_tw = 0x7f122bc2;
+        public static final int meocord_name = 0x7f122bc3;
     }
 
     public static final class style {
@@ -27628,6 +27631,7 @@ public final class R {
         public static final int prefs_chat = 0x7f15000c;
         public static final int prefs_theme = 0x7f15000d;
         public static final int prefs_proxy = 0x7f15000e;
+        public static final int prefs_meocord = 0x7f15000f;
         public static final int prefs_messaging_controls = 0x7f15000f;
     }
 }
